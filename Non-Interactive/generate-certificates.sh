@@ -254,8 +254,11 @@ basicConstraints = critical,CA:TRUE
 EOF
 
     openssl req -config generate_rootCA.conf -new -x509 -nodes -keyout $rootCAkeyInput -out rootCA.crt -days $validity
-    keytool -keystore rootCA-truststore.jks -storetype JKS -importcert -file $rootCAcrtInput -keypass $rootCAPassword -storepass $rootCAPassword -alias rootCA -noprompt
   fi
+
+  echo "Creating Root CA truststore (JKS)"
+  rm -f rootCA-truststore.jks
+  keytool -keystore rootCA-truststore.jks -storetype JKS -importcert -file $rootCAcrtInput -keypass $rootCAPassword -storepass $rootCAPassword -alias rootCA -noprompt
 }
 
 # Generate certificates for each IP address
@@ -361,7 +364,7 @@ cleanup_unused_files() {
   find . -type f -iname \*.conf -delete
   find . -type f -iname \*.srl -delete
   find . -type f -iname \*.tmp -delete
-  find . -type f -iname \*.jks -delete
+  find . -type f -iname \*.jks ! -name rootCA-truststore.jks -delete
 }
 
 # Display certificates information
