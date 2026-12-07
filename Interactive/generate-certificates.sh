@@ -220,7 +220,9 @@ generate_root_certificate() {
     OU    = \"$clusterName\"
 
     [ ext ]
-	  basicConstraints = critical,CA:TRUE" > generate_rootCA.conf
+	  basicConstraints = critical,CA:TRUE
+	  keyUsage = critical, keyCertSign, cRLSign
+	  subjectKeyIdentifier = hash" > generate_rootCA.conf
 
     openssl req -config generate_rootCA.conf -new -x509 -nodes -keyout $rootCAkey -out rootCA.crt -days $validity
     generate_password
