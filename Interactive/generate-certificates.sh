@@ -225,9 +225,11 @@ generate_root_certificate() {
     openssl req -config generate_rootCA.conf -new -x509 -nodes -keyout $rootCAkey -out rootCA.crt -days $validity
     generate_password
     rootCAPassword=$pwd
-    echo "Creating Root CA truststore (JKS)"
-    keytool -keystore rootCA-truststore.jks -storetype JKS -importcert -file $rootCAcrt -keypass $rootCAPassword -storepass $rootCAPassword -alias rootCA -noprompt
   fi
+
+  echo "Creating Root CA truststore (JKS)"
+  rm -f rootCA-truststore.jks
+  keytool -keystore rootCA-truststore.jks -storetype JKS -importcert -file $rootCAcrt -keypass $rootCAPassword -storepass $rootCAPassword -alias rootCA -noprompt
 }
 
 # Generate certificates for every node
@@ -395,7 +397,7 @@ cleanup_unused_files() {
   find . -type f -iname \*.conf -delete
   find . -type f -iname \*.srl -delete
   find . -type f -iname \*.tmp -delete
-  find . -type f -iname \*.jks -delete
+  find . -type f -iname \*.jks ! -name rootCA-truststore.jks -delete
 }
 
 # Display certificates information
