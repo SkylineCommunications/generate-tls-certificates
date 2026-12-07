@@ -251,6 +251,8 @@ OU    = "$clusterName"
 
 [ ext ]
 basicConstraints = critical,CA:TRUE
+keyUsage = critical, keyCertSign, cRLSign
+subjectKeyIdentifier = hash
 EOF
 
     openssl req -config generate_rootCA.conf -new -x509 -nodes -keyout $rootCAkeyInput -out rootCA.crt -days $validity

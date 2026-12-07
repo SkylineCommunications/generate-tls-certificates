@@ -194,7 +194,9 @@ function Create-New-RootCA{
 	OU    = `"$ClusterName`"
 	
 	[ ext ]
-	basicConstraints = critical,CA:TRUE" | Out-File -Encoding "UTF8" rootCA.conf
+	basicConstraints = critical,CA:TRUE
+	keyUsage = critical, keyCertSign, cRLSign
+	subjectKeyIdentifier = hash" | Out-File -Encoding "UTF8" rootCA.conf
 
 	# Create a new Root CA certificate and store the private key in rootCA.key, public key in rootCA.crt
 	& "$openssl" "req" "-config" "rootCA.conf" "-new" "-x509" "-nodes" "-keyout" "rootCA.key" "-out" "rootCA.crt" "-days" "$Validity"
